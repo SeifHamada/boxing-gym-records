@@ -19,12 +19,9 @@ Open http://127.0.0.1:8000. To start again with fresh seed data, stop the server
 
 ## Sign-in (simulated)
 
-| Username | Password    | Role       |
-|----------|-------------|------------|
-| seif     | seif123     | Manager    |
-| hamada   | hamada123   | Front desk |
+There are no real accounts. Any username made of letters only (no numbers, spaces or symbols) with any password signs you in, after a short "Signing in…" delay.
 
-Front desk can use the dashboard, check members in, register members, search the list and renew memberships. The manager can also edit and delete members.
+Everyone signs in as **manager**, so every feature can be tested: dashboard, check-in, registering, searching, renewing, editing and deleting members. The code still supports a more limited front desk role (no editing or deleting); it is just not handed out at sign-in.
 
 ## Rules worth knowing
 

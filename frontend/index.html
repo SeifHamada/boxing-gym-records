@@ -40,7 +40,8 @@
       <form class="form fieldset" id="signin-form" novalidate>
         <div class="field">
           <label class="field__label" for="username">Username</label>
-          <input class="input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+          <span class="field__hint" id="username-hint">Letters only, for example Ahmed</span>
+          <input class="input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-hint">
         </div>
         <div class="field">
           <label class="field__label" for="password">Password</label>

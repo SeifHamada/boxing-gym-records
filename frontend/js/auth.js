@@ -48,13 +48,34 @@ function wait(ms) {
   });
 }
 
+// Same rule as the server: any username made of letters only, and any password.
+const USERNAME_PATTERN = /^[A-Za-z]+$/;
+
+// Says exactly what is wrong with the username, or returns null if it is fine.
+function usernameProblem(username) {
+  if (!username) {
+    return "Enter a username";
+  }
+  if (username.includes(" ")) {
+    return "Username can't contain spaces";
+  }
+  if (/\d/.test(username)) {
+    return "Username can't contain numbers";
+  }
+  if (!USERNAME_PATTERN.test(username)) {
+    return "Username can only contain letters";
+  }
+  return null;
+}
+
 function validateSignIn(form) {
   const errors = [];
-  if (!form.username.value.trim()) {
-    errors.push({ field: "username", message: "Enter your username" });
+  const problem = usernameProblem(form.username.value.trim());
+  if (problem) {
+    errors.push({ field: "username", message: problem });
   }
   if (!form.password.value) {
-    errors.push({ field: "password", message: "Enter your password" });
+    errors.push({ field: "password", message: "Enter a password" });
   }
   return errors;
 }

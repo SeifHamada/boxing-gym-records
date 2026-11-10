@@ -5,6 +5,7 @@ Every error response has the shape {"errors": [{"field": ..., "message": ...}]} 
 front end can attach each message to the matching input (field is null for page-level errors).
 """
 
+import re
 import secrets
 import sqlite3
 from contextlib import asynccontextmanager
@@ -23,11 +24,10 @@ from models import CheckinIn, FieldError, LoginIn, LoginOut, MemberIn, RenewIn, 
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
-# Simulated sign-in: two hard-coded staff accounts, as allowed by the brief.
-USERS = {
-    "seif": {"password": "seif123", "display_name": "Seif", "role": "manager"},
-    "hamada": {"password": "hamada123", "display_name": "Hamada", "role": "front_desk"},
-}
+# Simulated sign-in, as allowed by the brief: any username made of letters only, with any
+# password, is accepted. Everyone signs in as manager so every feature can be tested.
+USERNAME_PATTERN = re.compile(r"^[A-Za-z]+$")
+SIGNED_IN_ROLE = "manager"
 # token -> user. Kept in memory on purpose: signing in is simulated, so a server restart
 # simply asks staff to sign in again.
 SESSIONS: dict[str, dict] = {}
@@ -60,8 +60,8 @@ def page_error(status_code: int, message: str, **extra) -> ApiError:
 
 
 def rejected(message: str, **extra) -> ApiError:
-    """An expected "no" during normal desk work (wrong password, possible duplicate, expired
-    membership). Sent as 200 with ok: false so the browser console does not log it as a
+    """An expected "no" during normal desk work (possible duplicate, expired membership).
+    Sent as 200 with ok: false so the browser console does not log it as a
     failed request; the front end treats it exactly like an error response."""
     return page_error(200, message, ok=False, **extra)
 
@@ -182,15 +182,35 @@ def validated_member(member: MemberIn) -> tuple[MemberIn, date]:
 # --- Routes -----------------------------------------------------------------------------------
 
 
+def _username_problem(username: str) -> str | None:
+    """Say exactly what is wrong with the username, or None if it is fine.
+    Mirrors validateSignIn() in frontend/js/auth.js."""
+    if not username:
+        return "Enter a username"
+    if " " in username:
+        return "Username can't contain spaces"
+    if any(char.isdigit() for char in username):
+        return "Username can't contain numbers"
+    if not USERNAME_PATTERN.match(username):
+        return "Username can only contain letters"
+    return None
+
+
 @app.post("/api/login", response_model=LoginOut)
 def login(credentials: LoginIn) -> LoginOut:
-    username = credentials.username.strip().lower()
-    user = USERS.get(username)
-    if user is None or user["password"] != credentials.password:
-        raise rejected("The username or password is incorrect")
+    username = credentials.username.strip()
+    errors = []
+    username_problem = _username_problem(username)
+    if username_problem:
+        errors.append(FieldError(field="username", message=username_problem))
+    if not credentials.password:
+        errors.append(FieldError(field="password", message="Enter a password"))
+    if errors:
+        raise ApiError(422, errors)
+
     # A new random token for each sign-in; the browser sends it back with every request.
     token = secrets.token_urlsafe(24)
-    session = {"username": username, "display_name": user["display_name"], "role": user["role"]}
+    session = {"username": username.lower(), "display_name": username.capitalize(), "role": SIGNED_IN_ROLE}
     SESSIONS[token] = session
     return LoginOut(token=token, **session)
 
