@@ -1,0 +1,551 @@
+/* Components: one set of buttons, form controls, messages, table, cards and dialog,
+   reused on every page so recurring patterns look and behave the same. */
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.125rem solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-subtle);
+  color: var(--color-text);
+}
+
+.button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.button--primary:hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+.button--outline-accent {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.button--outline-accent:hover {
+  color: var(--color-accent-hover);
+}
+
+.button--danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.button--danger:hover {
+  color: var(--color-danger);
+}
+
+.button--on-dark {
+  border-width: 1px;
+  border-color: var(--color-sidebar-muted);
+  background: transparent;
+  color: var(--color-sidebar-text);
+}
+
+.button--on-dark:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-sidebar-text);
+}
+
+.button--small {
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.9375rem;
+}
+
+.button[disabled] {
+  border-color: var(--color-muted);
+  background: var(--color-muted);
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- Form controls ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.fieldset__legend {
+  padding: 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field__label {
+  font-weight: 700;
+}
+
+.field__hint {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.125rem solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.input--date {
+  max-width: 15rem;
+}
+
+.input--large {
+  font-size: 1.25rem;
+  padding: var(--space-3);
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+.input[aria-invalid="true"] {
+  border: 0.1875rem solid var(--color-accent);
+}
+
+.input[readonly] {
+  background: var(--color-subtle);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.checkbox input {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.checkbox label {
+  font-weight: 600;
+}
+
+.required-note strong {
+  color: var(--color-text);
+}
+
+/* Sections revealed by another field, placed straight after it in the DOM. */
+.reveal {
+  border: 0.125rem dashed var(--color-warning);
+  background: var(--color-reveal-bg);
+}
+
+.reveal--inline {
+  padding-left: var(--space-4);
+  border-left: 0.25rem solid var(--color-border);
+}
+
+.expiry-preview {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-subtle);
+  font-weight: 600;
+}
+
+/* ---------- Messages ---------- */
+
+.error-summary {
+  padding: var(--space-4);
+  border: 0.125rem solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.error-summary__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 0.125rem solid currentColor;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.message--success {
+  color: var(--color-success);
+}
+
+.message--error {
+  color: var(--color-accent);
+}
+
+.message--warning {
+  color: var(--color-warning);
+}
+
+.message a {
+  color: inherit;
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.icon--large {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Status (always icon + text, never colour alone) ---------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status--active {
+  color: var(--color-success);
+}
+
+.status--expiring {
+  color: var(--color-warning);
+}
+
+.status--expired {
+  color: var(--color-expired);
+}
+
+/* ---------- Dashboard figures ---------- */
+
+.stat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 0.125rem solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.stat__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.stat__value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat__link {
+  font-weight: 600;
+}
+
+/* ---------- Table ---------- */
+
+/* Small screens: the table keeps its columns and scrolls sideways inside this labelled,
+   focusable region, so keyboard users can scroll it with the arrow keys. */
+.table-region {
+  /* position: relative keeps visually hidden button text inside the scroll area,
+     otherwise it escapes and makes the whole page scroll sideways. */
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.table {
+  width: 100%;
+  min-width: 45rem;
+  border-collapse: collapse;
+}
+
+.table--compact {
+  min-width: 30rem;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead tr {
+  border-bottom: 0.125rem solid var(--color-border-strong);
+}
+
+.table thead th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--color-row-border);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table .sortable {
+  padding: 0;
+}
+
+.table .numeric {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sort-button:hover {
+  text-decoration: underline;
+}
+
+th[aria-sort] .sort-button {
+  color: var(--color-accent);
+}
+
+.sort-button__icon {
+  font-size: 0.75rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+.toolbar__search {
+  flex: 1 1 16rem;
+}
+
+.toolbar__filter {
+  flex: 0 1 13rem;
+}
+
+.toolbar__count {
+  padding-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pagination__label {
+  font-weight: 600;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.empty-state p {
+  color: var(--color-muted);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 600;
+}
+
+.spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Check-in results ---------- */
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 0.125rem solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.result-card--expired {
+  border-style: dashed;
+  border-color: var(--color-expired);
+  background: var(--color-subtle);
+}
+
+.result-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.result-card__meta {
+  color: var(--color-muted);
+}
+
+/* ---------- Dialog (native <dialog>, opened with showModal so the page behind is inert) ---------- */
+
+.dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: var(--space-5);
+  border: 0.125rem solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: rgba(43, 31, 27, 0.7);
+}
+
+.dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dialog__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register member – Boxing Gym records</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/form.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app">
+    <header class="sidebar">
+      <a class="brand" href="dashboard.html">Boxing Gym</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Dashboard</a></li>
+          <li><a class="nav-link" href="checkin.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Check in</a></li>
+          <li><a class="nav-link" href="checkins-today.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today's check-ins</a></li>
+          <li><a class="nav-link" href="register-member.html" id="register-nav-link" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Register member</a></li>
+          <li><a class="nav-link" href="members.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Members</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__user">
+        <p class="sidebar__name" id="current-user">Signed in</p>
+        <button class="button button--on-dark button--small" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="app__content">
+      <main id="main" class="page page--narrow" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 id="page-title">Register member</h1>
+            <p class="page-header__intro required-note">Fields marked <strong>(required)</strong> must be filled in. Everything else is optional.</p>
+          </div>
+        </div>
+
+        <div class="message message--success" id="form-message" tabindex="-1" hidden></div>
+
+        <div class="error-summary" id="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+          <h2 class="error-summary__title" id="error-summary-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor"/><path d="M12 7v6M12 17h.01" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span data-summary-title>There is a problem</span>
+          </h2>
+          <ul></ul>
+        </div>
+
+        <p class="loading" id="form-loading" hidden>
+          <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Loading member…
+        </p>
+
+        <p class="expiry-preview" id="renew-summary" hidden></p>
+
+        <form class="form" id="member-form" novalidate>
+          <fieldset class="fieldset" id="personal-fieldset">
+            <legend class="fieldset__legend">Personal details</legend>
+
+            <div class="field">
+              <label class="field__label" for="full_name">Full name (required)</label>
+              <input class="input" id="full_name" name="full_name" type="text" autocomplete="off" maxlength="120">
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="date_of_birth">Date of birth (required)</label>
+              <input class="input input--date" id="date_of_birth" name="date_of_birth" type="date">
+            </div>
+
+            <!-- Revealed straight after date of birth when the member is under 18. -->
+            <fieldset class="fieldset reveal" id="guardian-section" hidden>
+              <legend class="field__label">Guardian details</legend>
+              <p class="field__hint">Shown because the member is under 18.</p>
+              <div class="field">
+                <label class="field__label" for="guardian_name">Guardian full name (required)</label>
+                <input class="input" id="guardian_name" name="guardian_name" type="text" autocomplete="off" maxlength="120">
+              </div>
+              <div class="field">
+                <label class="field__label" for="guardian_phone">Guardian phone (required)</label>
+                <span class="field__hint" id="guardian_phone-hint">For example 010 0000 0123</span>
+                <input class="input" id="guardian_phone" name="guardian_phone" type="tel" autocomplete="off" aria-describedby="guardian_phone-hint">
+              </div>
+            </fieldset>
+
+            <div class="grid">
+              <div class="field">
+                <label class="field__label" for="phone">Phone (required)</label>
+                <span class="field__hint" id="phone-hint">For example 010 0000 0123</span>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="off" aria-describedby="phone-hint">
+              </div>
+              <div class="field">
+                <label class="field__label" for="email">Email (required)</label>
+                <span class="field__hint" id="email-hint">For renewal reminders</span>
+                <input class="input" id="email" name="email" type="email" autocomplete="off" aria-describedby="email-hint">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset" id="membership-fieldset">
+            <legend class="fieldset__legend">Membership</legend>
+            <div class="grid">
+              <div class="field">
+                <label class="field__label" for="membership_type">Membership length (required)</label>
+                <select class="input" id="membership_type" name="membership_type">
+                  <option value="1_month">1 month</option>
+                  <option value="3_months">3 months</option>
+                  <option value="6_months" selected>6 months</option>
+                  <option value="12_months">12 months</option>
+                </select>
+              </div>
+              <div class="field" id="training-field">
+                <label class="field__label" for="training">Training (required)</label>
+                <select class="input" id="training" name="training">
+                  <option value="boxing">Boxing</option>
+                  <option value="gym">Gym</option>
+                  <option value="boxing_gym" selected>Boxing &amp; Gym</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="start_date">Start date (required)</label>
+                <input class="input" id="start_date" name="start_date" type="date">
+              </div>
+            </div>
+            <p class="expiry-preview" id="expiry-preview">Membership will expire on –</p>
+          </fieldset>
+
+          <fieldset class="fieldset" id="health-fieldset">
+            <legend class="fieldset__legend">Health</legend>
+            <div class="checkbox">
+              <input id="has_injury" name="has_injury" type="checkbox">
+              <label for="has_injury">Member has an existing injury</label>
+            </div>
+            <!-- Revealed straight after the checkbox when it is ticked. -->
+            <div class="field reveal--inline" id="injury-section" hidden>
+              <label class="field__label" for="injury_details">Injury details (required)</label>
+              <span class="field__hint" id="injury_details-hint">What it is and anything the coach should avoid.</span>
+              <textarea class="input" id="injury_details" name="injury_details" rows="3" maxlength="500" aria-describedby="injury_details-hint"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="button-row">
+            <button class="button button--primary" id="save-button" type="submit">Save member</button>
+            <a class="button" id="cancel-link" href="dashboard.html">Cancel</a>
+          </div>
+        </form>
+
+        <div id="announcer-polite" class="visually-hidden" role="status"></div>
+        <div id="announcer-assertive" class="visually-hidden" role="alert"></div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Boxing Gym member records</p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="dialog__content">
+      <h2 class="dialog__title" id="confirm-dialog-title">Confirm</h2>
+      <p id="confirm-dialog-message"></p>
+      <div class="button-row">
+        <button class="button" type="button" data-dialog-cancel>Cancel</button>
+        <button class="button button--primary" type="button" data-dialog-confirm>Confirm</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

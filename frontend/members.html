@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Members – Boxing Gym records</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/table.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app">
+    <header class="sidebar">
+      <a class="brand" href="dashboard.html">Boxing Gym</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Dashboard</a></li>
+          <li><a class="nav-link" href="checkin.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Check in</a></li>
+          <li><a class="nav-link" href="checkins-today.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today's check-ins</a></li>
+          <li><a class="nav-link" href="register-member.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Register member</a></li>
+          <li><a class="nav-link" href="members.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Members</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__user">
+        <p class="sidebar__name" id="current-user">Signed in</p>
+        <button class="button button--on-dark button--small" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="app__content">
+      <main id="main" class="page" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Members</h1>
+            <p class="page-header__intro">Search, filter and manage every membership.</p>
+          </div>
+          <a class="button button--primary" href="register-member.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Register member</a>
+        </div>
+
+        <div class="message message--success" id="page-message" hidden></div>
+
+        <form class="toolbar" id="filters" role="search" aria-label="Members">
+          <div class="field toolbar__search">
+            <label class="field__label" for="member-search">Search by name or phone</label>
+            <input class="input" id="member-search" type="search" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field toolbar__filter">
+            <label class="field__label" for="status-filter">Status</label>
+            <select class="input" id="status-filter">
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="expiring">Expiring soon</option>
+              <option value="expired">Expired</option>
+            </select>
+          </div>
+          <p class="toolbar__count" id="result-count" tabindex="-1">Loading members…</p>
+        </form>
+
+        <p class="loading" id="table-loading" hidden>
+          <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Loading members…
+        </p>
+
+        <!-- Small screens: the table scrolls sideways inside this labelled, focusable region. -->
+        <div class="table-region" id="table-region" role="region" aria-labelledby="members-caption" tabindex="0">
+          <table class="table">
+            <caption class="visually-hidden" id="members-caption">Members, sorted by name, A to Z</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="sortable" data-sort="full_name" aria-sort="ascending"><button class="sort-button" type="button">Name<span class="sort-button__icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="sortable" data-sort="phone"><button class="sort-button" type="button">Phone<span class="sort-button__icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="sortable" data-sort="membership_type"><button class="sort-button" type="button">Membership<span class="sort-button__icon" aria-hidden="true"></span></button></th>
+                <th scope="col">Training</th>
+                <th scope="col" class="sortable" data-sort="status"><button class="sort-button" type="button">Status<span class="sort-button__icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="sortable" data-sort="expiry_date"><button class="sort-button" type="button">Expiry<span class="sort-button__icon" aria-hidden="true"></span></button></th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="members-body"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h2>No members match your search</h2>
+          <p>Check the spelling, or try a different status.</p>
+          <button class="button" id="clear-filters" type="button">Clear search and filters</button>
+        </div>
+
+        <nav class="pagination" id="pagination" aria-label="Pagination">
+          <button class="button" id="prev-page" type="button">Previous page</button>
+          <p class="pagination__label" id="page-label">Page 1 of 1</p>
+          <button class="button" id="next-page" type="button">Next page</button>
+        </nav>
+
+        <div id="announcer-polite" class="visually-hidden" role="status"></div>
+        <div id="announcer-assertive" class="visually-hidden" role="alert"></div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Boxing Gym member records</p>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="dialog__content">
+      <h2 class="dialog__title" id="confirm-dialog-title">Confirm</h2>
+      <p id="confirm-dialog-message"></p>
+      <div class="button-row">
+        <button class="button" type="button" data-dialog-cancel>Cancel</button>
+        <button class="button button--primary" type="button" data-dialog-confirm>Confirm</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

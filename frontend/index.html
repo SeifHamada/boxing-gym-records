@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in – Boxing Gym records</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/auth.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="signin-page">
+    <header class="signin-header">
+      <p class="brand">Boxing Gym</p>
+    </header>
+
+    <main id="main" class="signin" tabindex="-1">
+      <div class="page-header">
+        <div>
+          <h1>Sign in</h1>
+          <p class="page-header__intro">Staff access to member records. Both fields are required.</p>
+        </div>
+      </div>
+
+      <div class="error-summary" id="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+        <h2 class="error-summary__title" id="error-summary-title">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor"/><path d="M12 7v6M12 17h.01" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span data-summary-title>There is a problem</span>
+        </h2>
+        <ul></ul>
+      </div>
+
+      <form class="form fieldset" id="signin-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="username">Username</label>
+          <input class="input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password">
+        </div>
+        <button class="button button--primary" type="submit">Sign in</button>
+      </form>
+
+      <div id="announcer-polite" class="visually-hidden" role="status"></div>
+      <div id="announcer-assertive" class="visually-hidden" role="alert"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Boxing Gym member records</p>
+    </footer>
+  </div>
+</body>
+</html>

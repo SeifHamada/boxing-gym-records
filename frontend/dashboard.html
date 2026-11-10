@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – Boxing Gym records</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app">
+    <header class="sidebar">
+      <a class="brand" href="dashboard.html">Boxing Gym</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="dashboard.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Dashboard</a></li>
+          <li><a class="nav-link" href="checkin.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Check in</a></li>
+          <li><a class="nav-link" href="checkins-today.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today's check-ins</a></li>
+          <li><a class="nav-link" href="register-member.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Register member</a></li>
+          <li><a class="nav-link" href="members.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Members</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__user">
+        <p class="sidebar__name" id="current-user">Signed in</p>
+        <button class="button button--on-dark button--small" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="app__content">
+      <main id="main" class="page" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="page-header__intro" id="dashboard-intro">Today at the gym.</p>
+          </div>
+        </div>
+
+        <section class="section" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Today at a glance</h2>
+          <p class="loading" id="summary-loading">
+            <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            Loading figures…
+          </p>
+          <ul class="stat-list grid" id="summary-list" hidden>
+            <li class="stat">
+              <span class="stat__label"><span class="status status--active"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Active members</span>
+              <span class="stat__value" data-stat="active">0</span>
+              <a class="stat__link" href="members.html?status=active">View active members</a>
+            </li>
+            <li class="stat">
+              <span class="stat__label"><span class="status status--expiring"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2L22 20H2z" fill="currentColor"/><path d="M12 9v5M12 17h.01" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span>Expiring in the next 7 days</span>
+              <span class="stat__value" data-stat="expiring">0</span>
+              <a class="stat__link" href="members.html?status=expiring">View expiring members</a>
+            </li>
+            <li class="stat">
+              <span class="stat__label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Check-ins today</span>
+              <span class="stat__value" data-stat="checkins_today">0</span>
+              <a class="stat__link" href="checkins-today.html">View today's check-ins</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="recent-heading">
+          <div class="section__header">
+            <h2 id="recent-heading">Recent check-ins</h2>
+            <p class="page-header__intro">Latest 8, newest first</p>
+          </div>
+          <div class="table-region" role="region" aria-labelledby="recent-heading" tabindex="0">
+            <table class="table table--compact">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Member</th>
+                  <th scope="col">Training</th>
+                  <th scope="col">Membership expires</th>
+                </tr>
+              </thead>
+              <tbody id="recent-body">
+                <tr><td colspan="4">Loading check-ins…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div id="announcer-polite" class="visually-hidden" role="status"></div>
+        <div id="announcer-assertive" class="visually-hidden" role="alert"></div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Boxing Gym member records</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

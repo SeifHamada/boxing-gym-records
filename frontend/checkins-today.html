@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Today's check-ins – Boxing Gym records</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/checkins-today.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app">
+    <header class="sidebar">
+      <a class="brand" href="dashboard.html">Boxing Gym</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="dashboard.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-3H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Dashboard</a></li>
+          <li><a class="nav-link" href="checkin.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Check in</a></li>
+          <li><a class="nav-link" href="checkins-today.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today's check-ins</a></li>
+          <li><a class="nav-link" href="register-member.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Register member</a></li>
+          <li><a class="nav-link" href="members.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Members</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar__user">
+        <p class="sidebar__name" id="current-user">Signed in</p>
+        <button class="button button--on-dark button--small" id="sign-out" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="app__content">
+      <main id="main" class="page" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Today's check-ins</h1>
+            <p class="page-header__intro" id="today-date">Everyone who has checked in today, newest first.</p>
+          </div>
+          <button class="button" id="refresh-list" type="button">Refresh list</button>
+        </div>
+
+        <p class="toolbar__count" id="today-count">Loading check-ins…</p>
+
+        <p class="loading" id="today-loading" hidden>
+          <svg class="spinner" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Loading check-ins…
+        </p>
+
+        <!-- Small screens: the table scrolls sideways inside this labelled, focusable region. -->
+        <div class="table-region" id="today-region" role="region" aria-labelledby="today-caption" tabindex="0">
+          <table class="table">
+            <caption class="visually-hidden" id="today-caption">Today's check-ins, newest first</caption>
+            <thead>
+              <tr>
+                <th scope="col">Time</th>
+                <th scope="col">Member</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Training</th>
+                <th scope="col">Membership</th>
+                <th scope="col">Membership expires</th>
+              </tr>
+            </thead>
+            <tbody id="today-body"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="today-empty" hidden>
+          <h2>No one has checked in yet today</h2>
+          <p>Check-ins appear here as soon as they are recorded.</p>
+          <a class="button" href="checkin.html">Go to check in</a>
+        </div>
+
+        <div id="announcer-polite" class="visually-hidden" role="status"></div>
+        <div id="announcer-assertive" class="visually-hidden" role="alert"></div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Boxing Gym member records</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
