@@ -5,6 +5,8 @@ An accessible records tool for a boxing gym front desk: sign in, register member
 - Front end: plain HTML, CSS and JavaScript (ES modules), no framework.
 - Back end: FastAPI (Python) with SQLite (`data/gym.db`, created and seeded with 200 fake members on first run).
 
+**Live site:** https://boxingrec.dpdns.org (Oracle Cloud VM, Nginx + Let's Encrypt HTTPS, systemd service; configs in `deploy/`).
+
 ## Run locally
 
 ```bash
@@ -48,7 +50,7 @@ Everyone signs in as **manager**, so every feature can be tested: dashboard, che
 
 | Method | Path | Notes |
 |--------|------|-------|
-| POST | /api/login | Hard-coded users, returns a session token |
+| POST | /api/login | Simulated: any letters-only username + any password, returns a session token |
 | GET | /api/members | `search`, `status`, `sort`, `order`, `page`, `page_size` |
 | GET | /api/members/{id} | |
 | POST | /api/members | Register; `ok: false` with `duplicate` if name + phone already exist |

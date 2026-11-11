@@ -410,6 +410,12 @@ textarea.input {
   text-decoration: underline;
 }
 
+/* The scrolling table region clips anything drawn outside it, so the focus ring sits
+   inside the header button instead of around it. */
+.sort-button:focus-visible {
+  outline-offset: -0.1875rem;
+}
+
 th[aria-sort] .sort-button {
   color: var(--color-accent);
 }
