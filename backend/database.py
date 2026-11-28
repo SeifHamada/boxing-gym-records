@@ -111,14 +111,14 @@ def init_db() -> None:
 # (010 0000 0xxx), and emails use the reserved example.com domain.
 
 FIRST_NAMES = [
-    "Ahmed", "Mohamed", "Mahmoud", "Omar", "Youssef", "Karim", "Mostafa", "Hassan", "Ali", "Tarek",
-    "Amr", "Khaled", "Ziad", "Hazem", "Adham", "Marwan", "Sherif", "Ehab", "Islam", "Yehia",
-    "Nour", "Mariam", "Salma", "Yasmin", "Farida", "Habiba", "Menna", "Aya", "Dina", "Rana",
-    "Hana", "Laila", "Malak", "Jana", "Reem", "Nada", "Heba", "Shahd", "Sara", "Mai",
+    "Ahmed", "Mohamed", "Mahmoud", "Omar", "Youssef", "Karim", "Mostafa", "Hussein", "Ali", "Tarek",
+    "Amr", "Khaled", "Ziad", "Hazem", "Adham", "Marwan", "Sherif", "Ehab", "Seif", "Yehia",
+    "Nour", "Mariam", "Salma", "Yasmin", "Farida", "Habiba", "Menna", "Nariman", "Dina", "Rana",
+    "Hana", "Laila", "Malak", "Jana", "Reem", "Nada", "Heba", "Sherry", "Sara", "Mai",
 ]
 
 LAST_NAMES = [
-    "Hassan", "Mahmoud", "Ibrahim", "Abdelrahman", "El-Sayed", "Mostafa", "Fahmy", "Mansour", "Saleh", "Naguib",
+    "Hamada", "Mahmoud", "Ibrahim", "Abdelrahman", "El-Sayed", "Ismail", "Fahmy", "Mansour", "Saleh", "Naguib",
     "Farouk", "Shawky", "Kamal", "Ezzat", "Helmy", "Soliman", "Gamal", "Zaki", "Hegazy", "El-Masry",
     "Abdallah", "Ragab", "Fouad", "Tawfik", "Sabry", "Badawy", "Ashour", "Lotfy", "Abdelaziz", "Nasser",
 ]
