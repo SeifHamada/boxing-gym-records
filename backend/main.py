@@ -19,7 +19,15 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
-from database import MEMBERSHIP_MONTHS, add_months, get_db, init_db, status_params, status_sql
+from database import (
+    MEMBERSHIP_MONTHS,
+    add_months,
+    ensure_todays_checkins,
+    get_db,
+    init_db,
+    status_params,
+    status_sql,
+)
 from models import CheckinIn, FieldError, LoginIn, LoginOut, MemberIn, RenewIn, phone_digits
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
@@ -402,6 +410,7 @@ def recent_checkins(
     _user: dict = Depends(current_user),
 ) -> list[dict]:
     """Recent check-ins, newest first. today=true limits them to today's date."""
+    ensure_todays_checkins(db)
     where = "WHERE substr(c.checked_in_at, 1, 10) = :today" if today else ""
     rows = db.execute(
         f"""SELECT c.id, c.member_id, c.class_type, c.checked_in_at,
@@ -420,6 +429,7 @@ def summary(
     _user: dict = Depends(current_user),
 ) -> dict:
     """Figures for the dashboard."""
+    ensure_todays_checkins(db)
     # Count members per status in one query, e.g. {"active": 143, "expiring": 16, ...}.
     counts = dict(
         db.execute(

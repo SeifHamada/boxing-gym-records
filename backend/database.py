@@ -173,6 +173,25 @@ def _seed(conn: sqlite3.Connection) -> None:
     _seed_checkins(conn, rng, member_ids)
 
 
+def ensure_todays_checkins(conn: sqlite3.Connection) -> None:
+    """Demo data: if there are no check-ins today, add sample ones so the pages are never empty."""
+    today = date.today().isoformat()
+    has_today = "SELECT 1 FROM checkins WHERE substr(checked_in_at, 1, 10) = ? LIMIT 1"
+    if conn.execute(has_today, (today,)).fetchone():
+        return
+    # The dashboard sends two requests at once, so take the write lock and look again
+    # before adding anything. This stops both requests adding a set.
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        if not conn.execute(has_today, (today,)).fetchone():
+            rows = conn.execute("SELECT id FROM members WHERE expiry_date >= ?", (today,)).fetchall()
+            _seed_checkins(conn, random.Random(), [row[0] for row in rows])
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+
+
 def _seed_checkins(conn: sqlite3.Connection, rng: random.Random, member_ids: list[int]) -> None:
     """Add about 30 check-ins from earlier today, for members whose membership is still valid."""
     now = datetime.now().replace(microsecond=0)
